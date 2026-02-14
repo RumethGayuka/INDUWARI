@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey You ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fecfef);
+    overflow:hidden;
+    text-align:center;
+    color:white;
+}
+
+/* floating hearts */
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation: float 6s linear infinite;
+}
+@keyframes float{
+    from{transform:translateY(0);}
+    to{transform:translateY(-110vh); opacity:0;}
+}
+
+/* main box */
+.box{
+    animation:fadeUp 1.5s ease;
+    padding:20px;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.panda{
+    font-size:70px;
+    animation:bounce 2s infinite;
+}
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+h1{
+    margin:15px 0;
+    font-size:26px;
+}
+
+button{
+    margin-top:10px;
+    padding:14px 25px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4f81;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+button:hover{transform:scale(1.1);}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <div class="panda">🐼</div>
+    <h1>I Have a Surprise For You ❤️</h1>
+    <button onclick="openLove()">Enter 💌</button>
+</div>
+
+<script>
+function openLove(){
+    window.location.href="love.html";
+}
+
+/* hearts */
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.bottom="-20px";
+    h.style.fontSize=(Math.random()*20+10)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>

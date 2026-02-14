@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Forever ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    overflow-x:hidden;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:25px;
+    max-width:520px;
+    width:100%;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+    animation:fadeUp 1.5s ease;
+}
+
+h1{
+    font-size:24px;
+    margin-bottom:15px;
+}
+
+.message{
+    font-size:16px;
+    line-height:1.6;
+    margin-bottom:20px;
+}
+
+/* gallery */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:110px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:0.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.1);
+}
+
+button{
+    background:white;
+    color:#ff4f81;
+    border:none;
+    padding:12px 22px;
+    border-radius:30px;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* floating hearts */
+.heart{
+    position:fixed;
+    bottom:-10px;
+    animation:float linear forwards;
+}
+
+@keyframes float{
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* 💌 LETTER POPUP */
+.letter{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    pointer-events:none;
+    transition:0.4s;
+    padding:20px;
+}
+
+.letter.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.paper{
+    background:white;
+    color:#ff4f81;
+    padding:25px;
+    border-radius:20px;
+    max-width:350px;
+    width:100%;
+    text-align:center;
+    animation:zoom 0.4s ease;
+}
+
+.paper h2{
+    margin-bottom:10px;
+}
+
+.paper p{
+    font-size:14px;
+    margin-bottom:15px;
+}
+
+@keyframes zoom{
+    from{transform:scale(0.5);}
+    to{transform:scale(1);}
+}
+
+@media(max-width:480px){
+    .gallery img{height:85px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>You Are My Everything ❤️</h1>
+
+    <p class="message">
+        Loving you is the best decision of my life.  
+        You are my today, tomorrow, and forever.  
+        Thank you for being mine. 💕
+    </p>
+
+    <div class="gallery">
+        <img src="image1.jpeg">
+        <img src="image2.jpeg">
+        <img src="image3.jpeg">
+    </div>
+
+    <button onclick="openLetter()">I Love You 💖</button>
+</div>
+
+<!-- 💌 LETTER -->
+<div class="letter" id="letter">
+    <div class="paper">
+        <h2>My Princess Induwari ❤️</h2>
+        <p>
+            Every day I thank the universe for you.  
+            Your smile makes my world brighter,  
+            your love makes my life complete.  
+            I promise to stay with you forever. 💖
+        </p>
+        <button onclick="closeLetter()">Close 💕</button>
+    </div>
+</div>
+
+<script>
+function openLetter(){
+    document.getElementById("letter").classList.add("show");
+}
+
+function closeLetter(){
+    document.getElementById("letter").classList.remove("show");
+}
+
+setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💘";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*20+10) + "px";
+    heart.style.animationDuration = (Math.random()*3+3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},250);
+</script>
+
+</body>
+</html>
